@@ -1,146 +1,73 @@
 # Knightscaching
 
-Static site for the Knightscaching geocaching crew, built with [Astro](https://astro.build).
-
----
+A one-page static site for the Knightscaching geocaching crew, built with [Astro](https://astro.build) and hosted on Vercel.
 
 ## Quick start
 
 ```bash
 npm install       # install dependencies (first time only)
-npm run dev       # start local dev server at http://localhost:4321
+npm run dev       # local dev server at http://localhost:4321
 npm run build     # build the static site into dist/
 npm run preview   # preview the built site locally
 ```
 
----
+Pushing to `main` deploys to production on Vercel. Other branches get preview URLs.
 
 ## File structure
 
 ```
 knightscaching/
-├── public/                          # Files served verbatim at the root URL
+├── public/
 │   ├── favicon.svg
-│   ├── topo.svg                     # Background topo pattern (used by CSS)
+│   ├── logo.svg                     # Logo, white (original)
+│   ├── logo-green.svg               # Logo in #23412F, used on the page
 │   └── assets/
-│       ├── caches/
-│       │   └── GC12345/             # One folder per GC code
-│       │       └── (your files)     # Accessible at /assets/caches/GC12345/…
+│       ├── caches/                  # Files for cache listings: /assets/caches/<GC code>/…
 │       └── images/
-│           └── (profile photos,     # Accessible at /assets/images/…
-│               landscapes, etc.)
-│
+│           └── knights-tower.webp   # Tower cutout on the virtual cache card
 ├── src/
 │   ├── components/
-│   │   ├── Header.astro             # Site-wide header + mobile nav
-│   │   ├── Footer.astro             # Site-wide footer
-│   │   └── CacherCard.astro        # Card component used on the homepage
-│   │
+│   │   └── PhoneScene.astro         # The drawn iPhone and its animation loop
 │   ├── layouts/
-│   │   └── BaseLayout.astro        # Wraps every page (head, fonts, header, footer)
-│   │
+│   │   └── BaseLayout.astro         # <head>, fonts, <main>
 │   ├── pages/
-│   │   ├── index.astro             # Homepage  →  /
-│   │   ├── alexcran421.astro       # Cacher page  →  /alexcran421
-│   │   ├── bosoxfansinnewjersey.astro
-│   │   ├── jazzhorse89.astro
-│   │   └── ATTweedleDum.astro
-│   │
+│   │   └── index.astro              # The only page  →  /
 │   └── styles/
-│       └── global.css              # Full design system (colors, typography, layout)
-│
-├── astro.config.mjs                # Astro config (static output, site URL)
-├── package.json
-└── README.md                       # This file
+│       └── global.css               # All styles
+├── vercel.json                      # Old profile URLs redirect to Geocaching.com profiles
+└── astro.config.mjs
 ```
 
----
+## How to edit
 
-## How to edit content
+### Cache names on the phone
 
-### Change the tagline or homepage intro
+`src/components/PhoneScene.astro`: edit the `NAMES` list. One name shows per loop (about 14 seconds), in order, then it starts over. About 28 characters fit on one line of the phone screen. Keep the plain-text name in the `data-name` line of the markup matching the first entry.
 
-Open `src/pages/index.astro`. The hero tagline and crew intro text are plain strings — edit them directly.
+### The log entry on the phone
 
-### Edit a cacher's bio
+Same file: edit `LINES`. Each entry is one line in the log box.
 
-Open `src/pages/<handle>.astro`. Find the `<div class="profile-bio-text">` block and replace the placeholder paragraphs with real text.
+### Crew handles and links
 
-### Add a profile photo
+`src/pages/index.astro`: the `crew` list at the top. Each handle links to `https://www.geocaching.com/p/?u=<handle>`.
 
-1. Drop the photo into `public/assets/images/<handle>.jpg` (or `.png`).
-2. In the cacher's `.astro` page, replace this block:
+### Virtual cache card
 
-```html
-<div class="profile-photo" role="img" aria-label="Profile photo placeholder">
-  …svg placeholder…
-  <span class="profile-photo-label">Profile Photo</span>
-</div>
-```
+`src/pages/index.astro`: the `<article class="home-cache">` block.
 
-with:
+### Colors
 
-```html
-<img
-  src={`/assets/images/${handle}.jpg`}
-  alt={`${handle} profile photo`}
-  class="profile-photo-img"
-/>
-```
+The page uses a small fixed palette, set in the `HOME HERO` section of `src/styles/global.css`:
 
-Then add this CSS to `src/styles/global.css`:
+| Color | Use |
+|---|---|
+| `#E4E6D6` | Field-paper background behind the phone |
+| `#FBFAF5` | Right column background |
+| `#23412F` | Line work, labels, logo |
+| `#14201A` | Headings and rules |
+| `#2E6B47` | Cache marker and "Found it" |
 
-```css
-.profile-photo-img {
-  width: 100%;
-  aspect-ratio: 1;
-  object-fit: cover;
-}
-```
+## Motion
 
-### Paste a stats embed
-
-In each cacher's `.astro` page, find the comment:
-
-```html
-<!-- PASTE STATS EMBED HERE -->
-```
-
-Replace the `<div class="stats-embed-area">…</div>` that follows it with your iframe or widget HTML.
-
-### Add a cache file directory
-
-Create a folder under `public/assets/caches/` named after the GC code:
-
-```
-public/assets/caches/GC99ABC/hint.jpg
-```
-
-This file becomes accessible at `https://knightscaching.com/assets/caches/GC99ABC/hint.jpg`.
-You can then link to it from your geocaching.com listing page.
-
----
-
-## Design tokens
-
-Colors, fonts, and spacing are defined as CSS custom properties at the top of
-`src/styles/global.css`. To change the color scheme, edit the `:root { … }` block there.
-
-| Token | Value | Use |
-|---|---|---|
-| `--navy-900` | `#0D1B2A` | Primary background |
-| `--green-900` | `#1A2E23` | Hero gradient accent |
-| `--ochre-400` | `#C4943A` | Gold accent / labels |
-| `--stone-100` | `#F5F2ED` | Light text on dark bg |
-| `--font-display` | Space Grotesk | Headings |
-| `--font-body` | Inter | Body text |
-| `--font-mono` | IBM Plex Mono | Labels, coordinates, code |
-
----
-
-## Deploying
-
-Run `npm run build` — the static output lands in `dist/`. Upload the contents of
-`dist/` to any static host (Netlify, Vercel, GitHub Pages, Cloudflare Pages, etc.).
-
-For Netlify: connect the repo, set build command to `npm run build`, publish directory to `dist`.
+The phone animation stops and shows the finished log entry when a visitor has reduced motion turned on, and pauses while the tab is hidden.
