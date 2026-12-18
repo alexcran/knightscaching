@@ -6,11 +6,14 @@ import '../styles/global.css';
 interface Props {
   title: string;
   description?: string;
+  /** Hide the site header and footer (used by the home hero). */
+  bare?: boolean;
 }
 
 const {
   title,
   description = 'Knightscaching — Four cachers. One crew. No cache too remote.',
+  bare = false,
 } = Astro.props;
 ---
 
@@ -31,10 +34,10 @@ const {
     />
   </head>
   <body>
-    <Header />
+    {!bare && <Header />}
     <main>
       <slot />
     </main>
-    <Footer />
+    {!bare && <Footer />}
   </body>
 </html>

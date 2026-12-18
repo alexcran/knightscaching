@@ -1,0 +1,186 @@
+---
+/*
+ * PhoneScene: line-drawn iPhone with a looping geocaching animation.
+ * A blue dot walks the trail to a cache, the distance counts down,
+ * then "Signed the log as Knightscaching. TFTC!" types out.
+ * Under prefers-reduced-motion it shows the finished log and stays still.
+ */
+---
+
+<svg
+  class="phone"
+  id="phone-scene"
+  viewBox="0 0 340 640"
+  role="img"
+  aria-label="An iPhone showing a geocaching map: a blue dot walks the trail to the cache, then a log entry types itself out"
+>
+  <defs>
+    <pattern id="phone-stipple" width="4" height="4" patternUnits="userSpaceOnUse">
+      <circle cx="1" cy="1" r="0.8" fill="#23412F"></circle>
+    </pattern>
+    <clipPath id="phone-screen">
+      <rect x="34" y="34" width="272" height="572" rx="40"></rect>
+    </clipPath>
+  </defs>
+
+  <!-- Side buttons -->
+  <g fill="#EEF0E6" stroke="#23412F" stroke-width="2">
+    <rect x="13" y="150" width="9" height="30" rx="3"></rect>
+    <rect x="13" y="200" width="9" height="56" rx="3"></rect>
+    <rect x="13" y="268" width="9" height="56" rx="3"></rect>
+    <rect x="318" y="210" width="9" height="90" rx="3"></rect>
+  </g>
+
+  <!-- Body -->
+  <rect x="20" y="20" width="300" height="600" rx="54" fill="#F2F3EA" stroke="#23412F" stroke-width="2.5"></rect>
+  <path d="M272 22 C 305 30, 318 52, 318 90 L 318 560 C 316 596, 300 614, 272 618 Z" fill="url(#phone-stipple)" opacity=".4"></path>
+
+  <!-- Screen -->
+  <g clip-path="url(#phone-screen)">
+    <rect x="34" y="34" width="272" height="572" fill="#F6F6EE"></rect>
+
+    <g fill="none" stroke="#23412F" stroke-opacity=".22" stroke-width="1.2">
+      <ellipse cx="232" cy="200" rx="34" ry="24" transform="rotate(-18 232 200)"></ellipse>
+      <ellipse cx="228" cy="206" rx="66" ry="46" transform="rotate(-14 228 206)"></ellipse>
+      <ellipse cx="222" cy="214" rx="100" ry="72" transform="rotate(-10 222 214)"></ellipse>
+      <ellipse cx="214" cy="224" rx="138" ry="102" transform="rotate(-6 214 224)"></ellipse>
+      <ellipse cx="204" cy="236" rx="180" ry="138" transform="rotate(-4 204 236)"></ellipse>
+    </g>
+
+    <path d="M34 360 C 110 340, 160 380, 306 330" fill="none" stroke="#C9CDB8" stroke-width="10" stroke-linecap="round"></path>
+    <path d="M120 440 L150 384 L140 332 L190 292 L200 242 L228 206" fill="none" stroke="#23412F" stroke-width="2.5" stroke-dasharray="2 7" stroke-linecap="round"></path>
+
+    <!-- Cache marker -->
+    <rect x="216" y="180" width="26" height="26" rx="7" fill="#2E6B47" stroke="#F6F6EE" stroke-width="2.5"></rect>
+    <path d="M223 188 h12 v11 h-12 Z M223 192 h12" fill="none" stroke="#F6F6EE" stroke-width="1.8"></path>
+
+    <!-- You-are-here dot -->
+    <g data-dot transform="translate(228 206)">
+      <circle r="14" fill="#3B7BD6" fill-opacity=".18"></circle>
+      <circle r="7" fill="#3B7BD6" stroke="#FFFFFF" stroke-width="2.5"></circle>
+    </g>
+
+    <!-- Bottom sheet -->
+    <rect x="34" y="452" width="272" height="170" rx="26" fill="#FFFFFF" stroke="#23412F" stroke-opacity=".25"></rect>
+    <rect x="150" y="462" width="40" height="4" rx="2" fill="#23412F" fill-opacity=".25"></rect>
+
+    <g font-family="Space Grotesk, sans-serif" fill="#14201A">
+      <g data-seek opacity="0">
+        <text data-name x="54" y="494" font-size="15" font-weight="700">Military Honors</text>
+        <text data-dist x="54" y="532" font-size="28" font-weight="700">0.38 mi</text>
+        <text x="54" y="556" font-size="11" fill="#5A6A60">Navigating to cache</text>
+      </g>
+      <g data-found>
+        <text x="54" y="492" font-size="15" font-weight="700" fill="#2E6B47">Found it ✓</text>
+        <rect x="50" y="502" width="240" height="56" rx="10" fill="#F2F3EA"></rect>
+        <text data-line1 x="62" y="524" font-size="12.5">Signed the log as</text>
+        <text x="62" y="544" font-size="12.5"><tspan data-line2>Knightscaching. TFTC!</tspan><tspan class="phone-cursor">▍</tspan></text>
+        <rect x="50" y="566" width="240" height="28" rx="14" fill="#2E6B47"></rect>
+        <text x="170" y="584" font-size="12" font-weight="700" fill="#FFFFFF" text-anchor="middle">Post log</text>
+      </g>
+    </g>
+  </g>
+
+  <rect x="34" y="34" width="272" height="572" rx="40" fill="none" stroke="#23412F" stroke-width="2"></rect>
+  <rect x="128" y="48" width="84" height="24" rx="12" fill="#14201A"></rect>
+</svg>
+
+<script>
+  const svg = document.getElementById('phone-scene');
+  if (svg) {
+    const $ = (sel: string) => svg.querySelector(sel) as SVGElement;
+    const dot = $('[data-dot]');
+    const seek = $('[data-seek]');
+    const found = $('[data-found]');
+    const nameEl = $('[data-name]');
+    const distEl = $('[data-dist]');
+    const line1El = $('[data-line1]');
+    const line2El = $('[data-line2]');
+
+    const NAMES = [
+      "Military Honors",
+      "Riversdale House",
+      "I Don't Like Escargot 2",
+      "Spare Key to the Chapel",
+      "The Keys to the Chapel",
+      "Habemus Papam",
+      "The Berks Special",
+      "On the Other Side",
+      "Near the Flying Goose",
+      "Why not!",
+      "Shine your (special) light",
+      "Toby's Cache",
+      "The Official Cheverly LPC",
+      "I almost lost this one",
+      "Tale of the Pig-Duck",
+      "What's Next",
+      "Along the Line 2.0",
+    ];
+    const LINES = ['Signed the log as', 'Knightscaching. TFTC!'];
+    const PTS: [number, number][] = [[120, 440], [150, 384], [140, 332], [190, 292], [200, 242], [228, 206]];
+    const SEG = PTS.slice(1).map((b, i) => Math.hypot(b[0] - PTS[i][0], b[1] - PTS[i][1]));
+    const TOTAL = SEG.reduce((a, b) => a + b, 0);
+    const LOOP = 230; // ticks per loop (60 ms each, about 14 s)
+
+    let tick = 0;
+    let timer: number | undefined;
+
+    function render() {
+      const t = tick % LOOP;
+      const cycle = Math.floor(tick / LOOP);
+      const p = Math.min(1, t / 110);
+      const q = 1 - (1 - p) * (1 - p); // ease out
+
+      // Walk the dot along the trail
+      let rem = q * TOTAL;
+      let i = 0;
+      while (i < SEG.length - 1 && rem > SEG[i]) { rem -= SEG[i]; i++; }
+      const f = Math.min(1, rem / SEG[i]);
+      const [ax, ay] = PTS[i];
+      const [bx, by] = PTS[i + 1];
+      dot.setAttribute('transform', `translate(${(ax + (bx - ax) * f).toFixed(1)} ${(ay + (by - ay) * f).toFixed(1)})`);
+
+      // Distance readout
+      const d = 0.38 * (1 - q);
+      distEl.textContent = d >= 0.1 ? `${d.toFixed(2)} mi` : `${Math.round(d * 5280)} ft`;
+      nameEl.textContent = NAMES[cycle % NAMES.length];
+
+      // Seek, then found
+      const seeking = t < 112;
+      seek.setAttribute('opacity', seeking ? '1' : '0');
+      found.setAttribute('opacity', seeking ? '0' : '1');
+
+      // Type the log
+      let n = Math.max(0, Math.floor((t - 118) * 0.8));
+      const typed = LINES.map((l) => { const s = l.slice(0, n); n = Math.max(0, n - l.length); return s; });
+      line1El.textContent = typed[0];
+      line2El.textContent = typed[1];
+    }
+
+    const mq = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+    function start() {
+      stop();
+      if (mq.matches) {
+        // Still frame: the finished log entry, as written in the markup.
+        seek.setAttribute('opacity', '0');
+        found.setAttribute('opacity', '1');
+        line1El.textContent = LINES[0];
+        line2El.textContent = LINES[1];
+        dot.setAttribute('transform', 'translate(228 206)');
+        return;
+      }
+      render();
+      timer = window.setInterval(() => { tick++; render(); }, 60);
+    }
+
+    function stop() {
+      if (timer !== undefined) { clearInterval(timer); timer = undefined; }
+    }
+
+    // Pause when the tab is hidden
+    document.addEventListener('visibilitychange', () => (document.hidden ? stop() : start()));
+    mq.addEventListener('change', start);
+    start();
+  }
+</script>

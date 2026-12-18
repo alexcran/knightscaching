@@ -1,68 +1,58 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import CacherCard from '../components/CacherCard.astro';
+import PhoneScene from '../components/PhoneScene.astro';
 
-const cachers = [
-  { handle: 'alexcran421',          href: '/alexcran421' },
-  { handle: 'ATTweedleDum',         href: '/ATTweedleDum' },
-  { handle: 'jazzhorse89',          href: '/jazzhorse89' },
-  { handle: 'bosoxfansinnewjersey', href: '/bosoxfansinnewjersey' },
+const crew = [
+  'alexcran421',
+  'ATTweedleDum',
+  'jazzhorse89',
+  'bosoxfansinnewjersey',
 ];
+
+const year = new Date().getFullYear();
 ---
 
-<BaseLayout title="Home">
-  <!-- ── HERO ── -->
-  <section class="hero" aria-label="Site hero">
-    <div class="hero-topo" aria-hidden="true"></div>
-    <div class="hero-vignette" aria-hidden="true"></div>
+<BaseLayout title="Home" bare>
+  <div class="home">
+    <section class="home-art" aria-label="Geocaching animation">
+      <PhoneScene />
+      <p class="home-fine">&copy; {year} Knightscaching · Est. 2021</p>
+    </section>
 
-    <div class="hero-content container">
-      <img src="/logo.svg" class="hero-logo" alt="Knightscaching" />
-      <h1 class="hero-title">Knightscaching</h1>
-      <p class="hero-est">Est. 2021</p>
-    </div>
+    <section class="home-info">
+      <div class="home-col">
+        <p class="home-eyebrow">A geocaching crew since 2021</p>
 
-    <div class="hero-scroll" aria-hidden="true">
-      <span class="hero-scroll-label">Scroll</span>
-      <span class="hero-scroll-bar"></span>
-    </div>
-  </section>
+        <div class="home-brand">
+          <img src="/logo-green.svg" alt="" width="72" height="72" />
+          <h1>Knightscaching</h1>
+        </div>
 
-  <!-- ── GROUP PHOTO ── -->
-  <section class="group-photo-section" aria-label="The Knightscaching crew">
-    <div class="group-photo-wrap">
-      <img
-        src="/assets/images/knightscaching.jpg"
-        alt="The Knightscaching crew"
-        class="group-photo"
-      />
-      <div class="group-photo-overlay" aria-hidden="true"></div>
-    </div>
-  </section>
+        <div class="home-rule" aria-hidden="true"></div>
 
-  <!-- ── THE CREW ── -->
-  <section class="crew-section" aria-labelledby="crew-heading">
-    <div class="container">
-      <div class="section-header">
-        <p class="section-eyebrow">
-          <span class="section-eyebrow-line" aria-hidden="true"></span>
-          The Crew
-        </p>
-        <h2 class="section-title" id="crew-heading">Meet the Cachers</h2>
-        <p class="section-subtitle">
-          Four handles. Hundreds of miles of trail. Thousands of caches between us.
-          Click through to see each cacher's full profile and stats.
-        </p>
-      </div>
+        <h2 class="home-label">// The crew</h2>
+        <nav class="home-crew" aria-label="Crew profiles on Geocaching.com">
+          {crew.map((handle) => (
+            <a href={`https://www.geocaching.com/p/?u=${handle}`}>◆ {handle}</a>
+          ))}
+        </nav>
 
-      <div class="crew-grid">
-        {cachers.map((c) => (
-          <CacherCard
-            handle={c.handle}
-            href={c.href}
+        <article class="home-cache">
+          <img
+            src="/assets/images/knights-tower.webp"
+            alt="The Knights Tower"
+            width="112"
+            height="168"
+            loading="lazy"
           />
-        ))}
+          <div class="home-cache-body">
+            <p class="home-label">// Our virtual cache</p>
+            <h3>KnightsCaching</h3>
+            <p>The Knights Tower at the Basilica in Washington, DC. Part of Virtual Rewards 5.0.</p>
+            <a href="https://www.geocaching.com/geocache/GCBJ81P_knightscaching">GCBJ81P · View the cache →</a>
+          </div>
+        </article>
       </div>
-    </div>
-  </section>
+    </section>
+  </div>
 </BaseLayout>
