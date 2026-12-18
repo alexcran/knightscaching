@@ -111,17 +111,7 @@ a { color: inherit; text-decoration: none; }
 
 .home-brand { display: flex; align-items: center; gap: 16px; }
 .home-brand img { width: 72px; height: 72px; flex: none; }
-.home-col { container-type: inline-size; }
-.home-brand h1 {
-  margin: 0;
-  font-size: 44px;
-  /* Shrink with the column so the name never runs past the edge */
-  font-size: min(44px, calc((100cqi - 92px) / 6.7));
-  line-height: 1.05;
-  font-weight: 700;
-  color: #14201A;
-  white-space: nowrap;
-}
+.home-brand h1 { margin: 0; font-size: 44px; line-height: 1.05; font-weight: 700; color: #14201A; }
 
 .home-rule { height: 3px; background: #14201A; }
 
@@ -194,6 +184,7 @@ a { color: inherit; text-decoration: none; }
 
 @media (max-width: 600px) {
   .home-brand img { width: 60px; height: 60px; }
+  .home-brand h1 { font-size: 34px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
