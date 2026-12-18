@@ -175,10 +175,16 @@ a { color: inherit; text-decoration: none; }
 
 .home a:focus-visible { outline: 2px solid #2E6B47; outline-offset: 3px; }
 
+/* Stacked (one column): logo and crew first, phone below */
+@media (max-width: 979px) {
+  .home-info { order: -1; padding: 48px 24px 40px; }
+  .home-art { min-height: auto; padding: 48px 24px 88px; }
+  .phone { width: min(280px, 70%); }
+}
+
 @media (max-width: 600px) {
-  .home-art { min-height: 70svh; }
-  .home-info { padding: 40px 24px 56px; }
-  .home-brand h1 { font-size: 36px; }
+  .home-brand img { width: 60px; height: 60px; }
+  .home-brand h1 { font-size: 34px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
